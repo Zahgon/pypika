@@ -77,3 +77,6 @@ ENV/
 
 # OS X
 .DS_Store
+
+.aider*
+logs/
