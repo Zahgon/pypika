@@ -20,17 +20,7 @@ class Array(Term):
         self._converter_options = converter_options or dict()
 
     def get_sql(self):
-        if self._converter_cls:
-            converted = []
-            for value in self._values:
-                converter = self._converter_cls(value, **self._converter_options)
-                converted.append(converter.get_sql())
-            sql = "".join(["[", ",".join(converted), "]"])
-
-        else:
-            sql = str(self._values)
-
-        return format_alias_sql(sql, self.alias)
+        pass
 
 
 class HasAny(Function):
@@ -49,14 +39,7 @@ class HasAny(Function):
         self.name = "hasAny"
 
     def get_sql(self, with_alias=False, with_namespace=False, quote_char=None, dialect=None, **kwargs):
-        left = self._left_array.get_sql()
-        right = self._right_array.get_sql()
-        sql = "{name}({left},{right})".format(
-            name=self.name,
-            left='"%s"' % left if isinstance(self._left_array, Field) else left,
-            right='"%s"' % right if isinstance(self._right_array, Field) else right,
-        )
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
 
 class _AbstractArrayFunction(Function, metaclass=abc.ABCMeta):
@@ -67,12 +50,7 @@ class _AbstractArrayFunction(Function, metaclass=abc.ABCMeta):
         self._array = array
 
     def get_sql(self, with_namespace=False, quote_char=None, dialect=None, **kwargs):
-        array = self._array.get_sql()
-        sql = "{name}({array})".format(
-            name=self.name,
-            array='"%s"' % array if isinstance(self._array, Field) else array,
-        )
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
     @classmethod
     @abc.abstractmethod
@@ -83,16 +61,16 @@ class _AbstractArrayFunction(Function, metaclass=abc.ABCMeta):
 class NotEmpty(_AbstractArrayFunction):
     @classmethod
     def clickhouse_function(cls) -> str:
-        return "notEmpty"
+        pass
 
 
 class Empty(_AbstractArrayFunction):
     @classmethod
     def clickhouse_function(cls) -> str:
-        return "empty"
+        pass
 
 
 class Length(_AbstractArrayFunction):
     @classmethod
     def clickhouse_function(cls) -> str:
-        return "length"
+        pass

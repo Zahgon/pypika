@@ -67,21 +67,7 @@ def builder(func: Callable[Concatenate[_Self, P], R | None]) -> Callable[Concate
     used which will deepcopy the current instance.  This decorator will return the return value of the inner function
     or the new copy of the instance.  The inner function does not need to return self.
     """
-    import copy
-
-    @wraps(func)
-    def _copy(self: _Self, *args: P.args, **kwargs: P.kwargs) -> _Self | R:
-        self_copy = copy.copy(self) if getattr(self, "immutable", True) else self
-        result = func(self_copy, *args, **kwargs)
-
-        # Return self if the inner function returns None.  This way the inner function can return something
-        # different (for example when creating joins, a different builder is returned).
-        if result is None:
-            return self_copy
-
-        return result
-
-    return _copy
+    pass
 
 
 def ignore_copy(func: Callable[[_Self, str], R]) -> Callable[[_Self, str], R]:
@@ -93,21 +79,7 @@ def ignore_copy(func: Callable[[_Self, str], R]) -> Callable[[_Self, str], R]:
     deepcopy is used by pypika in builder functions (decorated by @builder) to make the results immutable.  Any data
     model type class (stored in the Query instance) is copied.
     """
-
-    @wraps(func)
-    def _getattr(self, name: str) -> R:
-        if name in [
-            "__copy__",
-            "__deepcopy__",
-            "__getstate__",
-            "__setstate__",
-            "__getnewargs__",
-        ]:
-            raise AttributeError("'%s' object has no attribute '%s'" % (self.__class__.__name__, name))
-
-        return func(self, name)
-
-    return _getattr
+    pass
 
 
 def resolve_is_aggregate(values: list[bool | None]) -> bool | None:
@@ -119,17 +91,11 @@ def resolve_is_aggregate(values: list[bool | None]) -> bool | None:
     :return: If all values are True or None, True is returned.  If all values are None, None is returned. Otherwise,
         False is returned.
     """
-    result = [x for x in values if x is not None]
-    if result:
-        return all(result)
-    return None
+    pass
 
 
 def format_quotes(value: Any, quote_char: str | None) -> str:
-    if quote_char:
-        value = str(value).replace(quote_char, quote_char * 2)
-
-    return "{quote}{value}{quote}".format(value=value, quote=quote_char or "")
+    pass
 
 
 def format_alias_sql(
@@ -140,15 +106,8 @@ def format_alias_sql(
     as_keyword: bool = False,
     **kwargs: Any,
 ) -> str:
-    if alias is None:
-        return sql
-    return "{sql}{_as}{alias}".format(
-        sql=sql, _as=' AS ' if as_keyword else ' ', alias=format_quotes(alias, alias_quote_char or quote_char)
-    )
+    pass
 
 
 def validate(*args: Any, exc: Exception | None = None, type: type | None = None) -> None:
-    if type is not None:
-        for arg in args:
-            if not isinstance(arg, type):
-                raise exc
+    pass

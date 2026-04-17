@@ -18,37 +18,25 @@ class _AbstractSearchString(Function, metaclass=abc.ABCMeta):
         pass
 
     def get_sql(self, with_alias=False, with_namespace=False, quote_char=None, dialect=None, **kwargs):
-        args = []
-        for p in self.args:
-            if hasattr(p, "get_sql"):
-                args.append('toString("{arg}")'.format(arg=p.get_sql(with_alias=False, **kwargs)))
-            else:
-                args.append(str(p))
-
-        sql = "{name}({args},'{pattern}')".format(
-            name=self.name,
-            args=",".join(args),
-            pattern=self._pattern,
-        )
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
 
 class Match(_AbstractSearchString):
     @classmethod
     def clickhouse_function(cls) -> str:
-        return "match"
+        pass
 
 
 class Like(_AbstractSearchString):
     @classmethod
     def clickhouse_function(cls) -> str:
-        return "like"
+        pass
 
 
 class NotLike(_AbstractSearchString):
     @classmethod
     def clickhouse_function(cls) -> str:
-        return "notLike"
+        pass
 
 
 class _AbstractMultiSearchString(Function, metaclass=abc.ABCMeta):
@@ -63,28 +51,16 @@ class _AbstractMultiSearchString(Function, metaclass=abc.ABCMeta):
         pass
 
     def get_sql(self, with_alias=False, with_namespace=False, quote_char=None, dialect=None, **kwargs):
-        args = []
-        for p in self.args:
-            if hasattr(p, "get_sql"):
-                args.append('toString("{arg}")'.format(arg=p.get_sql(with_alias=False, **kwargs)))
-            else:
-                args.append(str(p))
-
-        sql = "{name}({args},[{patterns}])".format(
-            name=self.name,
-            args=",".join(args),
-            patterns=",".join(["'%s'" % i for i in self._patterns]),
-        )
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
 
 class MultiSearchAny(_AbstractMultiSearchString):
     @classmethod
     def clickhouse_function(cls) -> str:
-        return "multiSearchAny"
+        pass
 
 
 class MultiMatchAny(_AbstractMultiSearchString):
     @classmethod
     def clickhouse_function(cls) -> str:
-        return "multiMatchAny"
+        pass

@@ -20,16 +20,11 @@ class DistinctOptionFunction(AggregateFunction):
         self._distinct = False
 
     def get_function_sql(self, **kwargs):
-        s = super().get_function_sql(**kwargs)
-
-        n = len(self.name) + 1
-        if self._distinct:
-            return s[:n] + "DISTINCT " + s[n:]
-        return s
+        pass
 
     @builder
     def distinct(self):
-        self._distinct = True
+        pass
 
 
 class Count(DistinctOptionFunction):
@@ -100,7 +95,7 @@ class ApproximatePercentile(AggregateFunction):
         self.percentile = float(percentile)
 
     def get_special_params_sql(self, **kwargs):
-        return "USING PARAMETERS percentile={percentile}".format(percentile=self.percentile)
+        pass
 
 
 # Type Functions
@@ -110,8 +105,7 @@ class Cast(Function):
         self.as_type = as_type
 
     def get_special_params_sql(self, **kwargs):
-        type_sql = self.as_type.get_sql(**kwargs) if hasattr(self.as_type, "get_sql") else str(self.as_type).upper()
-        return "AS {type}".format(type=type_sql)
+        pass
 
 
 class Convert(Function):
@@ -120,7 +114,7 @@ class Convert(Function):
         self.encoding = encoding
 
     def get_special_params_sql(self, **kwargs):
-        return "USING {type}".format(type=self.encoding.value)
+        pass
 
 
 class ToChar(Function):
@@ -270,7 +264,7 @@ class CurTimestamp(Function):
     def get_function_sql(self, **kwargs):
         # CURRENT_TIMESTAMP takes no arguments, so the SQL to generate is quite
         # simple.  Note that empty parentheses have been omitted intentionally.
-        return "CURRENT_TIMESTAMP"
+        pass
 
 
 class CurDate(Function):
@@ -290,7 +284,7 @@ class Extract(Function):
         self.field = field
 
     def get_special_params_sql(self, **kwargs):
-        return "FROM {field}".format(field=self.field.get_sql(**kwargs))
+        pass
 
 
 # Null Functions

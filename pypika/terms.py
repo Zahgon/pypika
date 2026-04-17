@@ -39,10 +39,10 @@ class Node:
     is_aggregate = None
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
+        pass
 
     def find_(self, type: type[NodeT]) -> list[NodeT]:
-        return [node for node in self.nodes_() if isinstance(node, type)]
+        pass
 
 
 class Term(Node):
@@ -57,12 +57,10 @@ class Term(Node):
 
     @property
     def tables_(self) -> set[Table]:
-        from pypika import Table
-
-        return set(self.find_(Table))
+        pass
 
     def fields_(self) -> set[Field]:
-        return set(self.find_(Field))
+        pass
 
     @staticmethod
     def wrap_constant(
@@ -100,17 +98,7 @@ class Term(Node):
     def wrap_json(
         val: Term | QueryBuilder | None | str | int | bool, wrapper_cls=None
     ) -> Term | QueryBuilder | NullValue | ValueWrapper | JSON:
-        from .queries import QueryBuilder
-
-        if isinstance(val, (Term, QueryBuilder)):
-            return val
-        if val is None:
-            return NullValue()
-        if isinstance(val, (str, int, bool)):
-            wrapper_cls = wrapper_cls or ValueWrapper
-            return wrapper_cls(val)
-
-        return JSON(val)
+        pass
 
     def replace_table(self, current_table: Table | None, new_table: Table | None) -> Term:
         """
@@ -124,96 +112,94 @@ class Term(Node):
         :return:
             Self.
         """
-        return self
+        pass
 
     def eq(self, other: Any) -> BasicCriterion:
-        return self == other
+        pass
 
     def isnull(self) -> NullCriterion:
         return NullCriterion(self)
 
     def notnull(self) -> Not:
-        return self.isnull().negate()
+        pass
 
     def isnotnull(self) -> NotNullCriterion:
-        return NotNullCriterion(self)
+        pass
 
     def bitwiseand(self, value: int) -> BitwiseAndCriterion:
-        return BitwiseAndCriterion(self, self.wrap_constant(value))
+        pass
 
     def bitwiseor(self, value: int) -> BitwiseOrCriterion:
-        return BitwiseOrCriterion(self, self.wrap_constant(value))
+        pass
 
     def gt(self, other: Any) -> BasicCriterion:
-        return self > other
+        pass
 
     def gte(self, other: Any) -> BasicCriterion:
-        return self >= other
+        pass
 
     def lt(self, other: Any) -> BasicCriterion:
-        return self < other
+        pass
 
     def lte(self, other: Any) -> BasicCriterion:
-        return self <= other
+        pass
 
     def ne(self, other: Any) -> BasicCriterion:
-        return self != other
+        pass
 
     def glob(self, expr: str) -> BasicCriterion:
-        return BasicCriterion(Matching.glob, self, self.wrap_constant(expr))
+        pass
 
     def like(self, expr: str) -> BasicCriterion:
-        return BasicCriterion(Matching.like, self, self.wrap_constant(expr))
+        pass
 
     def not_like(self, expr: str) -> BasicCriterion:
-        return BasicCriterion(Matching.not_like, self, self.wrap_constant(expr))
+        pass
 
     def ilike(self, expr: str) -> BasicCriterion:
-        return BasicCriterion(Matching.ilike, self, self.wrap_constant(expr))
+        pass
 
     def not_ilike(self, expr: str) -> BasicCriterion:
-        return BasicCriterion(Matching.not_ilike, self, self.wrap_constant(expr))
+        pass
 
     def rlike(self, expr: str) -> BasicCriterion:
-        return BasicCriterion(Matching.rlike, self, self.wrap_constant(expr))
+        pass
 
     def regex(self, pattern: str) -> BasicCriterion:
-        return BasicCriterion(Matching.regex, self, self.wrap_constant(pattern))
+        pass
 
     def regexp(self, pattern: str) -> BasicCriterion:
-        return BasicCriterion(Matching.regexp, self, self.wrap_constant(pattern))
+        pass
 
     def between(self, lower: Any, upper: Any) -> BetweenCriterion:
-        return BetweenCriterion(self, self.wrap_constant(lower), self.wrap_constant(upper))
+        pass
 
     def from_to(self, start: Any, end: Any) -> PeriodCriterion:
-        return PeriodCriterion(self, self.wrap_constant(start), self.wrap_constant(end))
+        pass
 
     def as_of(self, expr: str) -> BasicCriterion:
-        return BasicCriterion(Matching.as_of, self, self.wrap_constant(expr))
+        pass
 
     def all_(self) -> All:
-        return All(self)
+        pass
 
     def isin(self, arg: list | tuple | set | frozenset | Term) -> ContainsCriterion:
-        if isinstance(arg, (list, tuple, set, frozenset)):
-            return ContainsCriterion(self, Tuple(*[self.wrap_constant(value) for value in arg]))
-        return ContainsCriterion(self, arg)
+        pass
 
     def notin(self, arg: list | tuple | set | frozenset | Term) -> ContainsCriterion:
-        return self.isin(arg).negate()
+        pass
 
     def bin_regex(self, pattern: str) -> BasicCriterion:
-        return BasicCriterion(Matching.bin_regex, self, self.wrap_constant(pattern))
+        pass
 
     def negate(self) -> Not:
-        return Not(self)
+        pass
 
     def lshift(self, other: Any) -> ArithmeticExpression:
-        return self << other
+        pass
 
     def rshift(self, other: Any) -> ArithmeticExpression:
-        return self >> other
+        pass
 
     def __invert__(self) -> Not:
         return Not(self)
@@ -300,11 +286,11 @@ class Term(Node):
 
 
 def idx_placeholder_gen(idx: int) -> str:
-    return str(idx + 1)
+    pass
 
 
 def named_placeholder_gen(idx: int) -> str:
-    return f'param{idx + 1}'
+    pass
 
 
 class Parameter(Term):
@@ -316,16 +302,16 @@ class Parameter(Term):
 
     @property
     def placeholder(self):
-        return self._placeholder
+        pass
 
     def get_sql(self, **kwargs: Any) -> str:
-        return str(self.placeholder)
+        pass
 
     def update_parameters(self, param_key: Any, param_value: Any, **kwargs):
         pass
 
     def get_param_key(self, placeholder: Any, **kwargs):
-        return placeholder
+        pass
 
 
 class ListParameter(Parameter):
@@ -335,16 +321,13 @@ class ListParameter(Parameter):
 
     @property
     def placeholder(self) -> str:
-        if callable(self._placeholder):
-            return self._placeholder(len(self._parameters))
-
-        return str(self._placeholder)
+        pass
 
     def get_parameters(self, **kwargs):
-        return self._parameters
+        pass
 
     def update_parameters(self, value: Any, **kwargs):
-        self._parameters.append(value)
+        pass
 
 
 class DictParameter(Parameter):
@@ -354,55 +337,52 @@ class DictParameter(Parameter):
 
     @property
     def placeholder(self) -> str:
-        if callable(self._placeholder):
-            return self._placeholder(len(self._parameters))
-
-        return str(self._placeholder)
+        pass
 
     def get_parameters(self, **kwargs):
-        return self._parameters
+        pass
 
     def get_param_key(self, placeholder: Any, **kwargs):
-        return placeholder[1:]
+        pass
 
     def update_parameters(self, param_key: Any, value: Any, **kwargs):
-        self._parameters[param_key] = value
+        pass
 
 
 class QmarkParameter(ListParameter):
     def get_sql(self, **kwargs):
-        return '?'
+        pass
 
 
 class NumericParameter(ListParameter):
     """Numeric, positional style, e.g. ...WHERE name=:1"""
 
     def get_sql(self, **kwargs: Any) -> str:
-        return ":{placeholder}".format(placeholder=self.placeholder)
+        pass
 
 
 class FormatParameter(ListParameter):
     """ANSI C printf format codes, e.g. ...WHERE name=%s"""
 
     def get_sql(self, **kwargs: Any) -> str:
-        return "%s"
+        pass
 
 
 class NamedParameter(DictParameter):
     """Named style, e.g. ...WHERE name=:name"""
 
     def get_sql(self, **kwargs: Any) -> str:
-        return ":{placeholder}".format(placeholder=self.placeholder)
+        pass
 
 
 class PyformatParameter(DictParameter):
     """Python extended format codes, e.g. ...WHERE name=%(name)s"""
 
     def get_sql(self, **kwargs: Any) -> str:
-        return "%({placeholder})s".format(placeholder=self.placeholder)
+        pass
 
     def get_param_key(self, placeholder: Any, **kwargs):
-        return placeholder[2:-2]
+        pass
 
 
 class Negative(Term):
@@ -412,10 +392,10 @@ class Negative(Term):
 
     @property
     def is_aggregate(self) -> bool | None:
-        return self.term.is_aggregate
+        pass
 
     def get_sql(self, **kwargs: Any) -> str:
-        return "-{term}".format(term=self.term.get_sql(**kwargs))
+        pass
 
 
 class ValueWrapper(Term):
@@ -426,33 +406,14 @@ class ValueWrapper(Term):
         self.value = value
 
     def get_value_sql(self, **kwargs: Any) -> str:
-        return self.get_formatted_value(self.value, **kwargs)
+        pass
 
     @classmethod
     def get_formatted_value(cls, value: Any, **kwargs):
-        quote_char = kwargs.get("secondary_quote_char") or ""
-
-        if isinstance(value, Term):
-            return value.get_sql(**kwargs)
-        if isinstance(value, Enum):
-            return cls.get_formatted_value(value.value, **kwargs)
-        if isinstance(value, (date, datetime, time)):
-            return cls.get_formatted_value(value.isoformat(), **kwargs)
-        if isinstance(value, str):
-            return format_quotes(value, quote_char)
-        if isinstance(value, bool):
-            return str.lower(str(value))
-        if isinstance(value, uuid.UUID):
-            return cls.get_formatted_value(str(value), **kwargs)
-        if value is None:
-            return "null"
-        return str(value)
+        pass
 
     def _get_param_data(self, parameter: Parameter, **kwargs) -> tuple[str, str]:
-        param_sql = parameter.get_sql(**kwargs)
-        param_key = parameter.get_param_key(placeholder=param_sql)
-
-        return param_sql, param_key
+        pass
 
     def get_sql(
         self,
@@ -461,19 +422,7 @@ class ValueWrapper(Term):
         parameter: Parameter = None,
         **kwargs: Any,
     ) -> str:
-        if parameter is None:
-            sql = self.get_value_sql(quote_char=quote_char, secondary_quote_char=secondary_quote_char, **kwargs)
-            return format_alias_sql(sql, self.alias, quote_char=quote_char, **kwargs)
-
-        # Don't stringify numbers when using a parameter
-        if isinstance(self.value, (int, float)):
-            value_sql = self.value
-        else:
-            value_sql = self.get_value_sql(quote_char=quote_char, **kwargs)
-        param_sql, param_key = self._get_param_data(parameter, **kwargs)
-        parameter.update_parameters(param_key=param_key, value=value_sql, **kwargs)
-
-        return format_alias_sql(param_sql, self.alias, quote_char=quote_char, **kwargs)
+        pass
 
 
 class ParameterValueWrapper(ValueWrapper):
@@ -482,10 +431,7 @@ class ParameterValueWrapper(ValueWrapper):
         self._parameter = parameter
 
     def _get_param_data(self, parameter: Parameter, **kwargs) -> tuple[str, str]:
-        param_sql = self._parameter.get_sql(**kwargs)
-        param_key = self._parameter.get_param_key(placeholder=param_sql)
-
-        return param_sql, param_key
+        pass
 
 
 class JSON(Term):
@@ -496,59 +442,47 @@ class JSON(Term):
         self.value = value
 
     def _recursive_get_sql(self, value: Any, **kwargs: Any) -> str:
-        if isinstance(value, dict):
-            return self._get_dict_sql(value, **kwargs)
-        if isinstance(value, list):
-            return self._get_list_sql(value, **kwargs)
-        if isinstance(value, str):
-            return self._get_str_sql(value, **kwargs)
-        return str(value)
+        pass
 
     def _get_dict_sql(self, value: dict, **kwargs: Any) -> str:
-        pairs = [
-            "{key}:{value}".format(key=self._recursive_get_sql(k, **kwargs), value=self._recursive_get_sql(v, **kwargs))
-            for k, v in value.items()
-        ]
-        return "".join(["{", ",".join(pairs), "}"])
+        pass
 
     def _get_list_sql(self, value: list, **kwargs: Any) -> str:
-        pairs = [self._recursive_get_sql(v, **kwargs) for v in value]
-        return "".join(["[", ",".join(pairs), "]"])
+        pass
 
     @staticmethod
     def _get_str_sql(value: str, quote_char: str = '"', **kwargs: Any) -> str:
-        return format_quotes(value, quote_char)
+        pass
 
     def get_sql(self, secondary_quote_char: str = "'", **kwargs: Any) -> str:
-        sql = format_quotes(self._recursive_get_sql(self.value), secondary_quote_char)
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
     def get_json_value(self, key_or_index: str | int) -> BasicCriterion:
-        return BasicCriterion(JSONOperators.GET_JSON_VALUE, self, self.wrap_constant(key_or_index))
+        pass
 
     def get_text_value(self, key_or_index: str | int) -> BasicCriterion:
-        return BasicCriterion(JSONOperators.GET_TEXT_VALUE, self, self.wrap_constant(key_or_index))
+        pass
 
     def get_path_json_value(self, path_json: str) -> BasicCriterion:
-        return BasicCriterion(JSONOperators.GET_PATH_JSON_VALUE, self, self.wrap_json(path_json))
+        pass
 
     def get_path_text_value(self, path_json: str) -> BasicCriterion:
-        return BasicCriterion(JSONOperators.GET_PATH_TEXT_VALUE, self, self.wrap_json(path_json))
+        pass
 
     def has_key(self, other: Any) -> BasicCriterion:
-        return BasicCriterion(JSONOperators.HAS_KEY, self, self.wrap_json(other))
+        pass
 
     def contains(self, other: Any) -> BasicCriterion:
-        return BasicCriterion(JSONOperators.CONTAINS, self, self.wrap_json(other))
+        pass
 
     def contained_by(self, other: Any) -> BasicCriterion:
-        return BasicCriterion(JSONOperators.CONTAINED_BY, self, self.wrap_json(other))
+        pass
 
     def has_keys(self, other: Iterable) -> BasicCriterion:
-        return BasicCriterion(JSONOperators.HAS_KEYS, self, Array(*other))
+        pass
 
     def has_any_keys(self, other: Iterable) -> BasicCriterion:
-        return BasicCriterion(JSONOperators.HAS_ANY_KEYS, self, Array(*other))
+        pass
 
 
 class Values(Term):
@@ -557,7 +491,7 @@ class Values(Term):
         self.field = Field(field) if not isinstance(field, Field) else field
 
     def get_sql(self, quote_char: str | None = None, **kwargs: Any) -> str:
-        return "VALUES({value})".format(value=self.field.get_sql(quote_char=quote_char, **kwargs))
+        pass
 
 
 class LiteralValue(Term):
@@ -566,7 +500,7 @@ class LiteralValue(Term):
         self._value = value
 
     def get_sql(self, **kwargs: Any) -> str:
-        return format_alias_sql(self._value, self.alias, **kwargs)
+        pass
 
 
 class NullValue(LiteralValue):
@@ -587,9 +521,7 @@ class Criterion(Term):
     def _compare(self, comparator: Comparator, other: Any) -> ComplexCriterion: ...
 
     def _compare(self, comparator: Comparator, other: Any) -> Self | ComplexCriterion:
-        if isinstance(other, EmptyCriterion):
-            return self
-        return ComplexCriterion(comparator, self, other)
+        pass
 
     def __and__(self, other: Any) -> Self | ComplexCriterion:
         return self._compare(Boolean.and_, other)
@@ -602,21 +534,11 @@ class Criterion(Term):
 
     @staticmethod
     def any(terms: Iterable[Term] = ()) -> EmptyCriterion | Term | ComplexCriterion:
-        crit = EmptyCriterion()
-
-        for term in terms:
-            crit |= term
-
-        return crit
+        pass
 
     @staticmethod
     def all(terms: Iterable[Any] = ()) -> EmptyCriterion | Any | ComplexCriterion:
-        crit = EmptyCriterion()
-
-        for term in terms:
-            crit &= term
-
-        return crit
+        pass
 
     def get_sql(self) -> str:
         raise NotImplementedError()
@@ -627,7 +549,7 @@ class EmptyCriterion(Criterion):
     tables_ = set()
 
     def fields_(self) -> set[Field]:
-        return set()
+        pass
 
     def __and__(self, other: Any) -> Any:
         return other
@@ -654,9 +576,7 @@ class Field(Criterion, JSON):
         self.table: str | Selectable | None = table
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        if self.table is not None:
-            yield from self.table.nodes_()
+        pass
 
     @builder
     def replace_table(self, current_table: Table | None, new_table: Table | None) -> None:
@@ -670,27 +590,10 @@ class Field(Criterion, JSON):
         :return:
             A copy of the field with the tables replaced.
         """
-        self.table = new_table if self.table == current_table else self.table
+        pass
 
     def get_sql(self, **kwargs: Any) -> str:
-        with_alias = kwargs.pop("with_alias", False)
-        with_namespace = kwargs.pop("with_namespace", False)
-        quote_char = kwargs.pop("quote_char", None)
-
-        field_sql = format_quotes(self.name, quote_char)
-
-        # Need to add namespace if the table has an alias
-        if self.table and (with_namespace or self.table.alias):
-            table_name = self.table.get_table_name()
-            field_sql = "{namespace}.{name}".format(
-                namespace=format_quotes(table_name, quote_char),
-                name=field_sql,
-            )
-
-        field_alias = getattr(self, "alias", None)
-        if with_alias:
-            return format_alias_sql(field_sql, field_alias, quote_char=quote_char, **kwargs)
-        return field_sql
+        pass
 
 
 class Index(Term):
@@ -699,7 +602,7 @@ class Index(Term):
         self.name = name
 
     def get_sql(self, quote_char: str | None = None, **kwargs: Any) -> str:
-        return format_quotes(self.name, quote_char)
+        pass
 
 
 class Star(Field):
@@ -707,18 +610,12 @@ class Star(Field):
         super().__init__("*", table=table)
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        if self.table is not None:
-            yield from self.table.nodes_()
+        pass
 
     def get_sql(
         self, with_alias: bool = False, with_namespace: bool = False, quote_char: str | None = None, **kwargs: Any
     ) -> str:
-        if self.table and (with_namespace or self.table.alias):
-            namespace = self.table.alias or getattr(self.table, "_table_name")
-            return "{}.*".format(format_quotes(namespace, quote_char))
-
-        return "*"
+        pass
 
 
 class Tuple(Criterion):
@@ -727,17 +624,14 @@ class Tuple(Criterion):
         self.values = [self.wrap_constant(value) for value in values]
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        for value in self.values:
-            yield from value.nodes_()
+        pass
 
     def get_sql(self, **kwargs: Any) -> str:
-        sql = "({})".format(",".join(term.get_sql(**kwargs) for term in self.values))
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
     @property
     def is_aggregate(self) -> bool:
-        return resolve_is_aggregate([val.is_aggregate for val in self.values])
+        pass
 
     @builder
     def replace_table(self, current_table: Table | None, new_table: Table | None) -> None:
@@ -751,19 +645,12 @@ class Tuple(Criterion):
         :return:
             A copy of the field with the tables replaced.
         """
-        self.values = [value.replace_table(current_table, new_table) for value in self.values]
+        pass
 
 
 class Array(Tuple):
     def get_sql(self, **kwargs: Any) -> str:
-        dialect = kwargs.get("dialect")
-        values = ",".join(term.get_sql(**kwargs) for term in self.values)
-
-        sql = "[{}]".format(values)
-        if dialect in (Dialects.POSTGRESQL, Dialects.REDSHIFT):
-            sql = "ARRAY[{}]".format(values) if len(values) > 0 else "'{}'"
-
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
 
 class Bracket(Tuple):
@@ -789,14 +676,11 @@ class NestedCriterion(Criterion):
         self.nested = nested
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        yield from self.right.nodes_()
-        yield from self.left.nodes_()
-        yield from self.nested.nodes_()
+        pass
 
     @property
     def is_aggregate(self) -> bool | None:
-        return resolve_is_aggregate([term.is_aggregate for term in [self.left, self.right, self.nested]])
+        pass
 
     @builder
     def replace_table(self, current_table: Table | None, new_table: Table | None) -> None:
@@ -810,23 +694,10 @@ class NestedCriterion(Criterion):
         :return:
             A copy of the criterion with the tables replaced.
         """
-        self.left = self.left.replace_table(current_table, new_table)
-        self.right = self.right.replace_table(current_table, new_table)
-        self.nested = self.right.replace_table(current_table, new_table)
+        pass
 
     def get_sql(self, with_alias: bool = False, **kwargs: Any) -> str:
-        sql = "{left}{comparator}{right}{nested_comparator}{nested}".format(
-            left=self.left.get_sql(**kwargs),
-            comparator=self.comparator.value,
-            right=self.right.get_sql(**kwargs),
-            nested_comparator=self.nested_comparator.value,
-            nested=self.nested.get_sql(**kwargs),
-        )
-
-        if with_alias:
-            return format_alias_sql(sql=sql, alias=self.alias, **kwargs)
-
-        return sql
+        pass
 
 
 class BasicCriterion(Criterion):
@@ -850,13 +721,11 @@ class BasicCriterion(Criterion):
         self.right = right
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        yield from self.right.nodes_()
-        yield from self.left.nodes_()
+        pass
 
     @property
     def is_aggregate(self) -> bool | None:
-        return resolve_is_aggregate([term.is_aggregate for term in [self.left, self.right]])
+        pass
 
     @builder
     def replace_table(self, current_table: Table | None, new_table: Table | None) -> None:
@@ -870,18 +739,10 @@ class BasicCriterion(Criterion):
         :return:
             A copy of the criterion with the tables replaced.
         """
-        self.left = self.left.replace_table(current_table, new_table)
-        self.right = self.right.replace_table(current_table, new_table)
+        pass
 
     def get_sql(self, quote_char: str = '"', with_alias: bool = False, **kwargs: Any) -> str:
-        sql = "{left}{comparator}{right}".format(
-            comparator=self.comparator.value,
-            left=self.left.get_sql(quote_char=quote_char, **kwargs),
-            right=self.right.get_sql(quote_char=quote_char, **kwargs),
-        )
-        if with_alias:
-            return format_alias_sql(sql, self.alias, **kwargs)
-        return sql
+        pass
 
 
 class ContainsCriterion(Criterion):
@@ -902,13 +763,11 @@ class ContainsCriterion(Criterion):
         self._is_negated = False
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        yield from self.term.nodes_()
-        yield from self.container.nodes_()
+        pass
 
     @property
     def is_aggregate(self) -> bool | None:
-        return self.term.is_aggregate
+        pass
 
     @builder
     def replace_table(self, current_table: Table | None, new_table: Table | None) -> None:
@@ -922,19 +781,14 @@ class ContainsCriterion(Criterion):
         :return:
             A copy of the criterion with the tables replaced.
         """
-        self.term = self.term.replace_table(current_table, new_table)
+        pass
 
     def get_sql(self, subquery: Any = None, **kwargs: Any) -> str:
-        sql = "{term} {not_}IN {container}".format(
-            term=self.term.get_sql(**kwargs),
-            container=self.container.get_sql(subquery=True, **kwargs),
-            not_="NOT " if self._is_negated else "",
-        )
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
     @builder
     def negate(self) -> ContainsCriterion:
-        self._is_negated = True
+        pass
 
 
 class ExistsCriterion(Criterion):
@@ -944,13 +798,10 @@ class ExistsCriterion(Criterion):
         self._is_negated = False
 
     def get_sql(self, **kwargs):
-        return "{not_}EXISTS {container}".format(
-            container=self.container.get_sql(**kwargs), not_='NOT ' if self._is_negated else ''
-        )
+        pass
 
     def negate(self):
-        self._is_negated = True
-        return self
+        pass
 
 
 class RangeCriterion(Criterion):
@@ -961,14 +812,11 @@ class RangeCriterion(Criterion):
         self.end = end
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        yield from self.term.nodes_()
-        yield from self.start.nodes_()
-        yield from self.end.nodes_()
+        pass
 
     @property
     def is_aggregate(self) -> bool | None:
-        return self.term.is_aggregate
+        pass
 
 
 class BetweenCriterion(RangeCriterion):
@@ -984,25 +832,15 @@ class BetweenCriterion(RangeCriterion):
         :return:
             A copy of the criterion with the tables replaced.
         """
-        self.term = self.term.replace_table(current_table, new_table)
+        pass
 
     def get_sql(self, **kwargs: Any) -> str:
-        sql = "{term} BETWEEN {start} AND {end}".format(
-            term=self.term.get_sql(**kwargs),
-            start=self.start.get_sql(**kwargs),
-            end=self.end.get_sql(**kwargs),
-        )
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
 
 class PeriodCriterion(RangeCriterion):
     def get_sql(self, **kwargs: Any) -> str:
-        sql = "{term} FROM {start} TO {end}".format(
-            term=self.term.get_sql(**kwargs),
-            start=self.start.get_sql(**kwargs),
-            end=self.end.get_sql(**kwargs),
-        )
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
 
 class BitwiseAndCriterion(Criterion):
@@ -1012,9 +850,7 @@ class BitwiseAndCriterion(Criterion):
         self.value = value
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        yield from self.term.nodes_()
-        yield from self.value.nodes_()
+        pass
 
     @builder
     def replace_table(self, current_table: Table | None, new_table: Table | None) -> None:
@@ -1028,14 +864,10 @@ class BitwiseAndCriterion(Criterion):
         :return:
             A copy of the criterion with the tables replaced.
         """
-        self.term = self.term.replace_table(current_table, new_table)
+        pass
 
     def get_sql(self, **kwargs: Any) -> str:
-        sql = "({term} & {value})".format(
-            term=self.term.get_sql(**kwargs),
-            value=self.value,
-        )
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
 
 class BitwiseOrCriterion(Criterion):
@@ -1045,9 +877,7 @@ class BitwiseOrCriterion(Criterion):
         self.value = value
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        yield from self.term.nodes_()
-        yield from self.value.nodes_()
+        pass
 
     @builder
     def replace_table(self, current_table: Table | None, new_table: Table | None) -> None:
@@ -1061,14 +891,10 @@ class BitwiseOrCriterion(Criterion):
         :return:
             A copy of the criterion with the tables replaced.
         """
-        self.term = self.term.replace_table(current_table, new_table)
+        pass
 
     def get_sql(self, **kwargs: Any) -> str:
-        sql = "({term} | {value})".format(
-            term=self.term.get_sql(**kwargs),
-            value=self.value,
-        )
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
 
 class NullCriterion(Criterion):
@@ -1077,8 +903,7 @@ class NullCriterion(Criterion):
         self.term = term
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        yield from self.term.nodes_()
+        pass
 
     @builder
     def replace_table(self, current_table: Table | None, new_table: Table | None) -> None:
@@ -1092,38 +917,23 @@ class NullCriterion(Criterion):
         :return:
             A copy of the criterion with the tables replaced.
         """
-        self.term = self.term.replace_table(current_table, new_table)
+        pass
 
     def get_sql(self, with_alias: bool = False, **kwargs: Any) -> str:
-        sql = "{term} IS NULL".format(
-            term=self.term.get_sql(**kwargs),
-        )
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
 
 class NotNullCriterion(NullCriterion):
     def get_sql(self, with_alias: bool = False, **kwargs: Any) -> str:
-        sql = "{term} IS NOT NULL".format(
-            term=self.term.get_sql(**kwargs),
-        )
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
 
 class ComplexCriterion(BasicCriterion):
     def get_sql(self, subcriterion: bool = False, **kwargs: Any) -> str:
-        sql = "{left} {comparator} {right}".format(
-            comparator=self.comparator.value,
-            left=self.left.get_sql(subcriterion=self.needs_brackets(self.left), **kwargs),
-            right=self.right.get_sql(subcriterion=self.needs_brackets(self.right), **kwargs),
-        )
-
-        if subcriterion:
-            return "({criterion})".format(criterion=sql)
-
-        return sql
+        pass
 
     def needs_brackets(self, term: Term) -> bool:
-        return isinstance(term, ComplexCriterion) and not term.comparator == self.comparator
+        pass
 
 
 class ArithmeticExpression(Term):
@@ -1156,14 +966,12 @@ class ArithmeticExpression(Term):
         self.right = right
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        yield from self.left.nodes_()
-        yield from self.right.nodes_()
+        pass
 
     @property
     def is_aggregate(self) -> bool | None:
         # True if both left and right terms are True or None. None if both terms are None. Otherwise, False
-        return resolve_is_aggregate([self.left.is_aggregate, self.right.is_aggregate])
+        pass
 
     @builder
     def replace_table(self, current_table: Table | None, new_table: Table | None) -> None:
@@ -1177,8 +985,7 @@ class ArithmeticExpression(Term):
         :return:
             A copy of the term with the tables replaced.
         """
-        self.left = self.left.replace_table(current_table, new_table)
-        self.right = self.right.replace_table(current_table, new_table)
+        pass
 
     def left_needs_parens(self, curr_op, left_op) -> bool:
         """
@@ -1189,17 +996,7 @@ class ArithmeticExpression(Term):
         :param left_op:
             The highest level operator of the left expression.
         """
-        if left_op is None:
-            # If the left expression is a single item.
-            return False
-        if curr_op in self.add_order:
-            # If the current operator is '+' or '-'.
-            return False
-        # The current operator is '*' or '/'. If the left operator is '+' or '-', we need to add parentheses:
-        # e.g. (A + B) / ..., (A - B) / ...
-        # Otherwise, no parentheses are necessary:
-        # e.g. A * B / ..., A / B / ...
-        return left_op in self.add_order
+        pass
 
     def right_needs_parens(self, curr_op, right_op) -> bool:
         """
@@ -1210,36 +1007,10 @@ class ArithmeticExpression(Term):
         :param right_op:
             The highest level operator of the right expression.
         """
-        if right_op is None:
-            # If the right expression is a single item.
-            return False
-        if curr_op == Arithmetic.add:
-            return False
-        if curr_op == Arithmetic.div:
-            return True
-        # The current operator is '*' or '-. If the right operator is '+' or '-', we need to add parentheses:
-        # e.g. ... - (A + B), ... - (A - B)
-        # Otherwise, no parentheses are necessary:
-        # e.g. ... - A / B, ... - A * B
-        return right_op in self.add_order
+        pass
 
     def get_sql(self, with_alias: bool = False, **kwargs: Any) -> str:
-        left_op, right_op = [getattr(side, "operator", None) for side in [self.left, self.right]]
-
-        arithmetic_sql = "{left}{operator}{right}".format(
-            operator=self.operator.value,
-            left=("({})" if self.left_needs_parens(self.operator, left_op) else "{}").format(
-                self.left.get_sql(**kwargs)
-            ),
-            right=("({})" if self.right_needs_parens(self.operator, right_op) else "{}").format(
-                self.right.get_sql(**kwargs)
-            ),
-        )
-
-        if with_alias:
-            return format_alias_sql(arithmetic_sql, self.alias, **kwargs)
-
-        return arithmetic_sql
+        pass
 
 
 class Case(Criterion):
@@ -1249,26 +1020,16 @@ class Case(Criterion):
         self._else = None
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-
-        for criterion, term in self._cases:
-            yield from criterion.nodes_()
-            yield from term.nodes_()
-
-        if self._else is not None:
-            yield from self._else.nodes_()
+        pass
 
     @property
     def is_aggregate(self) -> bool | None:
         # True if all criterions/cases are True or None. None all cases are None. Otherwise, False
-        return resolve_is_aggregate(
-            [criterion.is_aggregate or term.is_aggregate for criterion, term in self._cases]
-            + [self._else.is_aggregate if self._else else None]
-        )
+        pass
 
     @builder
     def when(self, criterion: Any, term: Any) -> None:
-        self._cases.append((criterion, self.wrap_constant(term)))
+        pass
 
     @builder
     def replace_table(self, current_table: Table | None, new_table: Table | None) -> None:
@@ -1282,36 +1043,14 @@ class Case(Criterion):
         :return:
             A copy of the term with the tables replaced.
         """
-        self._cases = [
-            [
-                criterion.replace_table(current_table, new_table),
-                term.replace_table(current_table, new_table),
-            ]
-            for criterion, term in self._cases
-        ]
-        self._else = self._else.replace_table(current_table, new_table) if self._else else None
+        pass
 
     @builder
     def else_(self, term: Any) -> Case:
-        self._else = self.wrap_constant(term)
-        return self
+        pass
 
     def get_sql(self, with_alias: bool = False, **kwargs: Any) -> str:
-        if not self._cases:
-            raise CaseException("At least one 'when' case is required for a CASE statement.")
-
-        cases = " ".join(
-            "WHEN {when} THEN {then}".format(when=criterion.get_sql(**kwargs), then=term.get_sql(**kwargs))
-            for criterion, term in self._cases
-        )
-        else_ = " ELSE {}".format(self._else.get_sql(**kwargs)) if self._else else ""
-
-        case_sql = f"CASE {cases}{else_} END"
-
-        if with_alias:
-            return format_alias_sql(case_sql, self.alias, **kwargs)
-
-        return case_sql
+        pass
 
 
 class Not(Criterion):
@@ -1320,13 +1059,10 @@ class Not(Criterion):
         self.term = term
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        yield from self.term.nodes_()
+        pass
 
     def get_sql(self, **kwargs: Any) -> str:
-        kwargs["subcriterion"] = True
-        sql = "NOT {term}".format(term=self.term.get_sql(**kwargs))
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
     @ignore_copy
     def __getattr__(self, name: str) -> Any:
@@ -1340,10 +1076,7 @@ class Not(Criterion):
             return item_func
 
         def inner(inner_self, *args, **kwargs):
-            result = item_func(inner_self, *args, **kwargs)
-            if isinstance(result, (Term,)):
-                return Not(result)
-            return result
+            pass
 
         return inner
 
@@ -1359,7 +1092,7 @@ class Not(Criterion):
         :return:
             A copy of the criterion with the tables replaced.
         """
-        self.term = self.term.replace_table(current_table, new_table)
+        pass
 
 
 class All(Criterion):
@@ -1368,12 +1101,10 @@ class All(Criterion):
         self.term = term
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        yield from self.term.nodes_()
+        pass
 
     def get_sql(self, **kwargs: Any) -> str:
-        sql = "{term} ALL".format(term=self.term.get_sql(**kwargs))
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
 
 
 class CustomFunction:
@@ -1397,10 +1128,10 @@ class CustomFunction:
         return Function(self.name, *args, alias=kwargs.get("alias"))
 
     def _has_params(self):
-        return self.params is not None
+        pass
 
     def _is_valid_function_call(self, *args):
-        return len(args) == len(self.params)
+        pass
 
 
 class Function(Criterion):
@@ -1411,9 +1142,7 @@ class Function(Criterion):
         self.schema = kwargs.get("schema")
 
     def nodes_(self) -> Iterator[NodeT]:
-        yield self
-        for arg in self.args:
-            yield from arg.nodes_()
+        pass
 
     @property
     def is_aggregate(self) -> bool | None:
@@ -1423,7 +1152,7 @@ class Function(Criterion):
         :returns:
             True if the function accepts one argument and that argument is aggregate.
         """
-        return resolve_is_aggregate([arg.is_aggregate for arg in self.args])
+        pass
 
     @builder
     def replace_table(self, current_table: Table | None, new_table: Table | None) -> None:
@@ -1437,50 +1166,20 @@ class Function(Criterion):
         :return:
             A copy of the criterion with the tables replaced.
         """
-        self.args = [param.replace_table(current_table, new_table) for param in self.args]
+        pass
 
     def get_special_params_sql(self, **kwargs: Any) -> Any:
         pass
 
     @staticmethod
     def get_arg_sql(arg, **kwargs):
-        return arg.get_sql(with_alias=False, **kwargs) if hasattr(arg, "get_sql") else str(arg)
+        pass
 
     def get_function_sql(self, **kwargs: Any) -> str:
-        special_params_sql = self.get_special_params_sql(**kwargs)
-
-        return "{name}({args}{special})".format(
-            name=self.name,
-            args=",".join(
-                (
-                    p.get_sql(with_alias=False, subquery=True, **kwargs)
-                    if hasattr(p, "get_sql")
-                    else self.get_arg_sql(p, **kwargs)
-                )
-                for p in self.args
-            ),
-            special=(" " + special_params_sql) if special_params_sql else "",
-        )
+        pass
 
     def get_sql(self, **kwargs: Any) -> str:
-        with_alias = kwargs.pop("with_alias", False)
-        with_namespace = kwargs.pop("with_namespace", False)
-        quote_char = kwargs.pop("quote_char", None)
-        dialect = kwargs.pop("dialect", None)
-
-        # FIXME escape
-        function_sql = self.get_function_sql(with_namespace=with_namespace, quote_char=quote_char, dialect=dialect)
-
-        if self.schema is not None:
-            function_sql = "{schema}.{function}".format(
-                schema=self.schema.get_sql(quote_char=quote_char, dialect=dialect, **kwargs),
-                function=function_sql,
-            )
-
-        if with_alias:
-            return format_alias_sql(function_sql, self.alias, quote_char=quote_char, **kwargs)
-
-        return function_sql
+        pass
 
 
 class AggregateFunction(Function):
@@ -1494,21 +1193,13 @@ class AggregateFunction(Function):
 
     @builder
     def filter(self, *filters: Any) -> None:
-        self._include_filter = True
-        self._filters += filters
+        pass
 
     def get_filter_sql(self, **kwargs: Any) -> str:
-        if self._include_filter:
-            return "WHERE {criterions}".format(criterions=Criterion.all(self._filters).get_sql(**kwargs))
+        pass
 
     def get_function_sql(self, **kwargs: Any):
-        sql = super().get_function_sql(**kwargs)
-        filter_sql = self.get_filter_sql(**kwargs)
-
-        if self._include_filter:
-            sql += " FILTER({filter_sql})".format(filter_sql=filter_sql)
-
-        return sql
+        pass
 
 
 class AnalyticFunction(AggregateFunction):
@@ -1525,50 +1216,20 @@ class AnalyticFunction(AggregateFunction):
 
     @builder
     def over(self, *terms: Any) -> None:
-        self._include_over = True
-        self._partition += terms
+        pass
 
     @builder
     def orderby(self, *terms: Any, **kwargs: Any) -> None:
-        self._include_over = True
-        self._orderbys += [(term, kwargs.get("order")) for term in terms]
+        pass
 
     def _orderby_field(self, field: Field, orient: Order | None, **kwargs: Any) -> str:
-        if orient is None:
-            return field.get_sql(**kwargs)
-
-        return "{field} {orient}".format(
-            field=field.get_sql(**kwargs),
-            orient=orient.value,
-        )
+        pass
 
     def get_partition_sql(self, **kwargs: Any) -> str:
-        terms = []
-        if self._partition:
-            terms.append(
-                "PARTITION BY {args}".format(
-                    args=",".join(p.get_sql(**kwargs) if hasattr(p, "get_sql") else str(p) for p in self._partition)
-                )
-            )
-
-        if self._orderbys:
-            terms.append(
-                "ORDER BY {orderby}".format(
-                    orderby=",".join(self._orderby_field(field, orient, **kwargs) for field, orient in self._orderbys)
-                )
-            )
-
-        return " ".join(terms)
+        pass
 
     def get_function_sql(self, **kwargs: Any) -> str:
-        function_sql = super().get_function_sql(**kwargs)
-        partition_sql = self.get_partition_sql(**kwargs)
-
-        sql = function_sql
-        if self._include_over:
-            sql += f" OVER({partition_sql})"
-
-        return sql
+        pass
 
 
 EdgeT = TypeVar("EdgeT", bound="WindowFrameAnalyticFunction.Edge")
@@ -1591,38 +1252,21 @@ class WindowFrameAnalyticFunction(AnalyticFunction):
         self.bound = None
 
     def _set_frame_and_bounds(self, frame: str, bound: str, and_bound: EdgeT | None) -> None:
-        if self.frame or self.bound:
-            raise AttributeError()
-
-        self.frame = frame
-        self.bound = (bound, and_bound) if and_bound else bound
+        pass
 
     @builder
     def rows(self, bound: str | EdgeT, and_bound: EdgeT | None = None) -> None:
-        self._set_frame_and_bounds("ROWS", bound, and_bound)
+        pass
 
     @builder
     def range(self, bound: str | EdgeT, and_bound: EdgeT | None = None) -> None:
-        self._set_frame_and_bounds("RANGE", bound, and_bound)
+        pass
 
     def get_frame_sql(self) -> str:
-        if not isinstance(self.bound, tuple):
-            return "{frame} {bound}".format(frame=self.frame, bound=self.bound)
-
-        lower, upper = self.bound
-        return "{frame} BETWEEN {lower} AND {upper}".format(
-            frame=self.frame,
-            lower=lower,
-            upper=upper,
-        )
+        pass
 
     def get_partition_sql(self, **kwargs: Any) -> str:
-        partition_sql = super().get_partition_sql(**kwargs)
-
-        if not self.frame and not self.bound:
-            return partition_sql
-
-        return "{over} {frame}".format(over=partition_sql, frame=self.get_frame_sql())
+        pass
 
 
 class IgnoreNullsAnalyticFunction(AnalyticFunction):
@@ -1632,14 +1276,10 @@ class IgnoreNullsAnalyticFunction(AnalyticFunction):
 
     @builder
     def ignore_nulls(self) -> None:
-        self._ignore_nulls = True
+        pass
 
     def get_special_params_sql(self, **kwargs: Any) -> str | None:
-        if self._ignore_nulls:
-            return "IGNORE NULLS"
-
-        # No special params unless ignoring nulls
-        return None
+        pass
 
 
 class Interval(Term):
@@ -1701,49 +1341,7 @@ class Interval(Term):
         return self.get_sql()
 
     def get_sql(self, **kwargs: Any) -> str:
-        dialect = self.dialect or kwargs.get("dialect")
-
-        if self.largest == "MICROSECOND":
-            expr = getattr(self, "microseconds")
-            unit = "MICROSECOND"
-
-        elif hasattr(self, "quarters"):
-            expr = getattr(self, "quarters")
-            unit = "QUARTER"
-
-        elif hasattr(self, "weeks"):
-            expr = getattr(self, "weeks")
-            unit = "WEEK"
-
-        else:
-            # Create the whole expression but trim out the unnecessary fields
-            expr = "{years}-{months}-{days} {hours}:{minutes}:{seconds}.{microseconds}".format(
-                years=getattr(self, "years", 0),
-                months=getattr(self, "months", 0),
-                days=getattr(self, "days", 0),
-                hours=getattr(self, "hours", 0),
-                minutes=getattr(self, "minutes", 0),
-                seconds=getattr(self, "seconds", 0),
-                microseconds=getattr(self, "microseconds", 0),
-            )
-            expr = self.trim_pattern.sub("", expr)
-            if self.is_negative:
-                expr = "-" + expr
-
-            unit = (
-                "{largest}_{smallest}".format(
-                    largest=self.largest,
-                    smallest=self.smallest,
-                )
-                if self.largest != self.smallest
-                else self.largest
-            )
-
-            # Set default unit with DAY
-            if unit is None:
-                unit = "DAY"
-
-        return self.templates.get(dialect, "INTERVAL '{expr} {unit}'").format(expr=expr, unit=unit)
+        pass
 
 
 class Pow(Function):
@@ -1772,7 +1370,7 @@ class PseudoColumn(Term):
         self.name = name
 
     def get_sql(self, **kwargs: Any) -> str:
-        return self.name
+        pass
 
 
 class AtTimezone(Term):
@@ -1792,9 +1390,4 @@ class AtTimezone(Term):
         self.interval = interval
 
     def get_sql(self, **kwargs):
-        sql = '{name} AT TIME ZONE {interval}\'{zone}\''.format(
-            name=self.field.get_sql(**kwargs),
-            interval='INTERVAL ' if self.interval else '',
-            zone=self.zone,
-        )
-        return format_alias_sql(sql, self.alias, **kwargs)
+        pass
